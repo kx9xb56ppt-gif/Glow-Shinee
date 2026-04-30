@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - Glow Shine</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.hero {
+  background: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9') center/cover;
+  padding: 90px 20px;
+  color: white;
+  text-align: center;
+  position: relative;
+  border-radius: 0 0 50px 50px;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.45);
+  border-radius: 0 0 50px 50px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.search {
+  text-align: center;
+  margin: 20px;
+}
+
+.search input {
+  padding: 10px;
+  width: 60%;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+}
+
+.filters {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.filters button {
+  margin: 5px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d88;
+  color: white;
+  cursor: pointer;
+}
+
+.card button{
+  margin-top:10px;
+  padding:8px 12px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <h2>Glow Shine ✨</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Our Products ✨</h1>
+    <p>اختاري أفضل منتجات الجمال 💖</p>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search">
+  <input type="text" id="searchBox" onkeyup="searchProducts()" placeholder="ابحثي عن منتج...">
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <button onclick="filter('All')">All</button>
+  <button onclick="filter('Shampoo')">Shampoo</button>
+  <button onclick="filter('Conditioner')">Conditioner</button>
+  <button onclick="filter('Hair Mask')">Hair Mask</button>
+  <button onclick="filter('Hair Serum')">Hair Serum</button>
+  <button onclick="filter('Full Package')">Full Package</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container">
+  <div class="grid">
+
+    <!-- SHAMPOO -->
+    <div class="card" data-type="Shampoo">
+      <img src="3.jpeg">
+      <h3>Black Seed Shampoo</h3>
+      <p>6 JOD</p>
+      <button onclick="addToCart('Black Seed Shampoo - 6 JOD')">Add to Cart 🛒</button>
+    </div>
+
+    <div class="card" data-type="Shampoo">
+      <img src="4.jpeg">
+      <h3>Batana Oil Shampoo</h3>
+      <p>6 JOD</p>
+      <button onclick="addToCart('Batana Oil Shampoo - 6 JOD')">Add to Cart 🛒</button>
+    </div>
+
+    <div class="card" data-type="Shampoo">
+      <img src="9.jpeg">
+      <h3>Collagen Shampoo</h3>
+      <p>6 JOD</p>
+      <button onclick="addToCart('Collagen Shampoo - 6 JOD')">Add to Cart 🛒</button>
+    </div>
+
+    <div class="card" data-type="Shampoo">
+      <img src="14.jpeg">
+      <h3>Macadamia Shampoo</h3>
+      <p>6 JOD</p>
+      <button onclick="addToCart('Macadamia Shampoo - 6 JOD')">Add to Cart 🛒</button>
+    </div>
+
+    <div class="card" data-type="Shampoo">
+      <img src="3.jpeg">
+      <h3>Shampoo Extra</h3>
+      <p>6 JOD</p>
+      <button onclick="addToCart('Shampoo Extra - 6 JOD')">Add to Cart 🛒</button>
+    </div>
+
+    <!-- CONDITIONER -->
+    <div class="card" data-type="Conditioner">
+      <img src="1.jpeg">
+      <h3>Black Seed Conditioner</h3>
+      <p>6 JOD</p>
+      <button onclick="addToCart('Black Seed Conditioner - 6 JOD')">Add to Cart 🛒</button>
+    </div>
+
+    <div class="card" data-type="Conditioner">
+      <img src="6.jpeg">
+      <h3>Batana Conditioner</h3>
+      <p>6 JOD</p>
+      <button onclick="addToCart('Batana Conditioner - 6 JOD')">Add to Cart 🛒</button>
+    </div>
+
+    <div class="card" data-type="Conditioner">
+      <img src="10.jpeg">
+      <h3>Collagen Conditioner</h3>
+      <p>6 JOD</p>
+      <button onclick="addToCart('Collagen Conditioner - 6 JOD')">Add to Cart 🛒</button>
+    </div>
+
+    <div class="card" data-type="Conditioner">
+      <img src="13.jpeg">
+      <h3>Macadamia Conditioner</h3>
+      <p>6 JOD</p>
+      <button onclick="addToCart('Macadamia Conditioner - 6 JOD')">Add to Cart 🛒</button>
+    </div>
+
+    <div class="card" data-type="Conditioner">
+      <img src="6.jpeg">
+      <h3>Conditioner Extra</h3>
+      <p>6 JOD</p>
+      <button onclick="addToCart('Conditioner Extra - 6 JOD')">Add to Cart 🛒</button>
+    </div>
+<div class="card" data-type="Hair Mask">
+  <img src="2.jpeg">
+  <h3>Black Seed Hair Mask</h3>
+  <p>6 JOD</p>
+  <button onclick="addToCart('Black Seed Hair Mask - 6 JOD')">Add to Cart 🛒</button>
+</div>
+
+<div class="card" data-type="Hair Mask">
+  <img src="5.jpeg">
+  <h3>Batana Hair Mask</h3>
+  <p>6 JOD</p>
+  <button onclick="addToCart('Batana Hair Mask - 6 JOD')">Add to Cart 🛒</button>
+</div>
+
+<div class="card" data-type="Hair Mask">
+  <img src="11.jpeg">
+  <h3>Collagen Hair Mask</h3>
+  <p>6 JOD</p>
+  <button onclick="addToCart('Collagen Hair Mask - 6 JOD')">Add to Cart 🛒</button>
+</div>
+
+<div class="card" data-type="Hair Mask">
+  <img src="12.jpeg">
+  <h3>Macadamia Hair Mask</h3>
+  <p>6 JOD</p>
+  <button onclick="addToCart('Macadamia Hair Mask - 6 JOD')">Add to Cart 🛒</button>
+</div>
+
+<div class="card" data-type="Hair Mask">
+  <img src="5.jpeg">
+  <h3>Extra Repair Mask</h3>
+  <p>6 JOD</p>
+  <button onclick="addToCart('Extra Repair Mask - 6 JOD')">Add to Cart 🛒</button>
+</div>
+  </div>
+</div>
+<div class="card" data-type="Hair Serum">
+  <img src="8.jpeg">
+  <h3>Black Seed Serum</h3>
+  <p>6 JOD</p>
+  <button onclick="addToCart('Black Seed Serum - 6 JOD')">Add to Cart 🛒</button>
+</div>
+
+<div class="card" data-type="Hair Serum">
+  <img src="7.jpeg">
+  <h3>Batana Serum</h3>
+  <p>6 JOD</p>
+  <button onclick="addToCart('Batana Serum - 6 JOD')">Add to Cart 🛒</button>
+</div>
+
+<div class="card" data-type="Hair Serum">
+  <img src="8.jpeg">
+  <h3>Argan Serum</h3>
+  <p>6 JOD</p>
+  <button onclick="addToCart('Argan Serum - 6 JOD')">Add to Cart 🛒</button>
+</div>
+
+<div class="card" data-type="Hair Serum">
+  <img src="7.jpeg">
+  <h3>Repair Serum</h3>
+  <p>6 JOD</p>
+  <button onclick="addToCart('Repair Serum - 6 JOD')">Add to Cart 🛒</button>
+</div>
+
+<div class="card" data-type="Hair Serum">
+  <img src="8.jpeg">
+  <h3>Gloss Serum</h3>
+  <p>6 JOD</p>
+  <button onclick="addToCart('Gloss Serum - 6 JOD')">Add to Cart 🛒</button>
+</div>
+
+<!-- JS -->
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Add to cart
+function addToCart(product){
+  cart.push(product);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(product + " Added 🛒");
+}
+
+// Filter
+function filter(type){
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(c => {
+    if(type === "All" || c.dataset.type === type){
+      c.style.display = "block";
+    } else {
+      c.style.display = "none";
+    }
+  });
+}
+
+// Search
+function searchProducts(){
+  let input = document.getElementById("searchBox").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(c => {
+    let name = c.innerText.toLowerCase();
+    c.style.display = name.includes(input) ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
